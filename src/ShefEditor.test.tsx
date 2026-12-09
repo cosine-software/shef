@@ -17,6 +17,14 @@ function selection(view: EditorView) {
   return view.state.sliceDoc(from, to);
 }
 
+it('links the header wordmark and footer credit to Cosine Software', () => {
+  const { container } = render(<ShefEditor />);
+  for (const element of ['header', 'footer']) {
+    expect(within(container.querySelector(element)!).getByRole('link', { name: /^cosine software$/i }))
+      .toHaveAttribute('href', 'https://cosine-software.github.io/');
+  }
+});
+
 it('selects the offending minutes and updates the preview when corrected', () => {
   render(<ShefEditor />);
   expect(screen.queryByRole('button', { name: 'Append error example' })).toBeNull();

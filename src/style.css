@@ -2,8 +2,11 @@
 * { box-sizing: border-box; } body { margin: 0; }
 .workspace { max-width: 84rem; margin: auto; padding: clamp(.85rem, 3vw, 2.4rem); }
 .masthead { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding: clamp(1.2rem, 3vw, 2.3rem); border-radius: 1rem; background: linear-gradient(115deg,#12383d,#155653); color: #f2fffa; }
-.kicker, .eyebrow, .row-head { text-transform: uppercase; font-weight: 700; font-size: .7rem; letter-spacing: .13em; }
-.kicker { color: #9ee3d0; display: flex; align-items: center; gap: .6rem; }.kicker path { fill: none; stroke: currentColor; stroke-width: 2; }
+.eyebrow, .row-head { text-transform: uppercase; font-weight: 700; font-size: .7rem; letter-spacing: .13em; }
+.cosine-brand { display: inline-flex; align-items: center; gap: .35rem; color: #daece8; text-decoration: none; text-transform: lowercase; font-size: 1rem; letter-spacing: -.035em; }
+.cosine-brand [aria-hidden="true"] { color: #9ee3d0; }
+.cosine-brand:hover { text-decoration: underline; text-underline-offset: .18em; }
+.cosine-brand:focus-visible { outline-color: #9ee3d0; }
 h1 { font-size: clamp(1.7rem, 3.4vw, 2.9rem); letter-spacing: -.045em; margin: .35rem 0; line-height: 1.12; }
 .masthead p { margin: 0; color: #daece8; } .panel h2 { font-size: 1.3rem; letter-spacing: -.025em; line-height: 1.3; margin: 0; align-self: start; } h3 { font-size: .95rem; margin: 1.1rem 0 .4rem; }
 .summary { display: flex; margin: 0; flex: none; gap: 1.3rem; }.summary div { border-left: 1px solid #56807c; padding-left: 1rem; display: flex; flex-direction: column-reverse; }

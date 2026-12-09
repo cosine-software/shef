@@ -12,6 +12,7 @@ import { StationMap } from './StationMap';
 import starterReport from './examples/great-lakes.shef?raw';
 
 const pageSize = 12;
+const cosineHome = 'https://cosine-software.github.io/';
 
 function Observations({ readings, select, mode }: { readings: Reading[]; mode: UnitMode; select: (start: number, end: number) => void }) {
   const [page, setPage] = useState(0);
@@ -69,7 +70,10 @@ export function ShefEditor() {
   }
   return <main className="workspace">
     <header className="masthead"><div className="identity">
-      <div className="kicker"><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true"><path d="M1 11h7l5-8 6 11 5-7h7"/></svg> Hydrology tools</div>
+      <a className="cosine-brand" href={cosineHome}>
+        <svg viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true"><path d="M4 20c5-18 11-18 16 0s11 18 16 0" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg>
+        <span><strong>Cosine</strong> Software<span aria-hidden="true">.</span></span>
+      </a>
       <h1>SHEF Inspector</h1><p>Decode and edit hydrological station reports in the Standard Hydrometeorological Exchange Format (SHEF). Trace each reading back to its source.</p>
     </div><dl className="summary">{[[coverage.total,'Stations'],[readings.length,'Readings'],[findings.length,'Notices']].map(([n,label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}</dl></header>
     <section className="panel input-panel" aria-label="Report editor">
@@ -102,6 +106,6 @@ export function ShefEditor() {
     <TrendPanel readings={readings} select={select} mode={mode}/>
     {coverage.sites.length > 0 && <StationMap sites={coverage.sites} total={coverage.total} select={select} mode={mode}/>}
     <Observations readings={readings} select={select} mode={mode}/>
-    <footer><b>Local processing</b> · Download your draft before closing it. Times in the index use the reported zone; charts use UTC. Short dates depend on the decoding date. This preview is not a full conformance check. <a href="./guide/">How to read a SHEF report</a> · <a href="https://www.weather.gov/media/mdl/SHEF_CodeManual_5July2012.pdf">NWS SHEF Code Manual</a></footer>
+    <footer><b>Local processing</b> · Download your draft before closing it. Times in the index use the reported zone; charts use UTC. Short dates depend on the decoding date. This preview is not a full conformance check. <a href="./guide/">How to read a SHEF report</a> · <a href="https://www.weather.gov/media/mdl/SHEF_CodeManual_5July2012.pdf">NWS SHEF Code Manual</a><p>Built by <a href={cosineHome}>Cosine Software</a>.</p></footer>
   </main>;
 }

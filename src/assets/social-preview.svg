@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>SHEF Inspector by Cosine Software</title>
+  <defs><linearGradient id="bg" x2="1" y2=".3" gradientUnits="objectBoundingBox"><stop stop-color="#12383d"/><stop offset="1" stop-color="#155653"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g font-family="system-ui, sans-serif" fill="#f2fffa">
+    <path transform="translate(74 53)" d="M4 20c5-18 11-18 16 0s11 18 16 0" fill="none" stroke="#9ee3d0" stroke-width="4" stroke-linecap="round"/>
+    <text x="129" y="84" font-size="32" letter-spacing="-1"><tspan font-weight="700">cosine</tspan> software<tspan fill="#9ee3d0">.</tspan></text>
+    <text x="76" y="226" font-size="94" font-weight="700" letter-spacing="-5">SHEF Inspector</text>
+    <text x="76" y="302" font-size="36" fill="#d7eee6">Decode and explore hydrological station reports.</text>
+    <g transform="translate(76 350)" fill="none"><path d="M0 102H1048M0 64H1048M0 26H1048" stroke="#39706d" stroke-dasharray="6 8"/><path d="M3 102L125 97 250 92 378 81 506 70 636 46 764 29 895 16 1040 36" stroke="#9ee3d0" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></g>
+    <text x="76" y="553" font-size="23" letter-spacing="2" fill="#b4d8cf">.A OBSERVATIONS   /   .B ROUNDUPS   /   .E TIME SERIES</text>
+  </g>
+</svg>
