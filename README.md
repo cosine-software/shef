@@ -1,6 +1,6 @@
 # SHEF Inspector
 
-[Open SHEF Inspector](https://cosine-software.github.io/shef/)
+[Open SHEF Inspector](https://cosine-software.github.io/shef/) · [SHEF format field guide](https://cosine-software.github.io/shef/guide/)
 
 A browser-based editor for hydrological station reports in the Standard Hydrometeorological Exchange Format (SHEF). Edit a report, inspect decoded observations, and click a reading or diagnostic to select its source. Processing is local to the browser; download your draft before closing the tab.
 
@@ -18,6 +18,8 @@ Open the local URL printed by Vite. Run `npm test` for the analyzer and editor t
 ## Publishing to GitHub Pages
 
 From an up-to-date `main` checkout with write access to `origin`, run `npm ci`, `npm test`, then `npm run deploy`. This builds the static app and publishes `dist/` (including `.nojekyll` and license files) to the `gh-pages` branch. In repository **Settings → Pages**, the publishing source is **Deploy from a branch → gh-pages → / (root)**. Only the built site is published there; source and tests remain on `main`.
+
+The homepage and field guide both include readable HTML without JavaScript. Their [sitemap](https://cosine-software.github.io/shef/sitemap.xml) can be submitted to Google Search Console or Bing Webmaster Tools for the published site. If the Pages URL changes, update the canonical URLs, preview-image URLs, structured data, sitemap, and associated tests.
 
 ## Editing
 

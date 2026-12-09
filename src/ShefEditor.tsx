@@ -70,7 +70,7 @@ export function ShefEditor() {
   return <main className="workspace">
     <header className="masthead"><div className="identity">
       <div className="kicker"><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true"><path d="M1 11h7l5-8 6 11 5-7h7"/></svg> Hydrology tools</div>
-      <h1>SHEF Inspector</h1><p>Explore station reports and trace each reading back to its source.</p>
+      <h1>SHEF Inspector</h1><p>Decode and edit hydrological station reports in the Standard Hydrometeorological Exchange Format (SHEF). Trace each reading back to its source.</p>
     </div><dl className="summary">{[[coverage.total,'Stations'],[readings.length,'Readings'],[findings.length,'Notices']].map(([n,label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}</dl></header>
     <section className="panel input-panel" aria-label="Report editor">
       <div className="ledger-head"><h2 id="source-title"><Icon name="code"/>Report text</h2>
@@ -102,6 +102,6 @@ export function ShefEditor() {
     <TrendPanel readings={readings} select={select} mode={mode}/>
     {coverage.sites.length > 0 && <StationMap sites={coverage.sites} total={coverage.total} select={select} mode={mode}/>}
     <Observations readings={readings} select={select} mode={mode}/>
-    <footer><b>Local processing</b> · Download your draft before closing it. Times in the index use the reported zone; charts use UTC. Short dates depend on the decoding date. This preview is not a full conformance check. <a href="https://www.weather.gov/media/mdl/SHEF_CodeManual_5July2012.pdf">NWS SHEF Code Manual</a></footer>
+    <footer><b>Local processing</b> · Download your draft before closing it. Times in the index use the reported zone; charts use UTC. Short dates depend on the decoding date. This preview is not a full conformance check. <a href="./guide/">How to read a SHEF report</a> · <a href="https://www.weather.gov/media/mdl/SHEF_CodeManual_5July2012.pdf">NWS SHEF Code Manual</a></footer>
   </main>;
 }
