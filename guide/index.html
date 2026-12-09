@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Read a SHEF Report: .A, .B, and .E Examples | SHEF Inspector</title>
+  <meta name="description" content="Learn to read SHEF station reports with worked .A, .B, and .E examples. Understand river stage, precipitation, UTC times, metric units, and missing readings.">
+  <link rel="canonical" href="https://cosine-software.github.io/shef/guide/">
+  <link rel="icon" href="../shef-icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SHEF Inspector">
+  <meta property="og:title" content="How to Read a SHEF Report: .A, .B, and .E Examples">
+  <meta property="og:description" content="Three small reports illustrate station observations, roundups, and time series, with their units and observation times.">
+  <meta property="og:url" content="https://cosine-software.github.io/shef/guide/">
+  <meta property="og:image" content="https://cosine-software.github.io/shef/shef-inspector.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { font: 17px/1.55 system-ui,sans-serif; color: #183737; background: #f0f4f3; }
+    main { max-width: 47rem; margin: 1rem auto; background: white; padding: clamp(1rem,4vw,3rem); border-radius: .8rem; }
+    h1,h2 { line-height: 1.2; } h2 { margin-top: 1.8rem; font-size: 1.3rem; } a { color: #076158; }
+    pre { overflow-x: auto; padding: .9rem; border-radius: .4rem; background: #152f34; color: #eefcf9; } code { font-size: .9em; }
+  </style>
+</head>
+<body><main>
+  <nav aria-label="Breadcrumb"><a href="../">SHEF Inspector</a> / Field guide</nav>
+  <h1>How to read a SHEF report</h1>
+  <p>The Standard Hydrometeorological Exchange Format (SHEF) is used to exchange observations such as river stage, stream discharge, air temperature, and precipitation. A report tells you what was measured, where, and when. Copy any example below into the <a href="../">SHEF decoder</a> to inspect its readings.</p>
+  <h2>.A: observations at one station</h2>
+  <pre><code>.A DLRT2 19850305 /HG 2.41/HI 1</code></pre>
+  <p>On March 5, 1985, station <code>DLRT2</code> reported a river stage (<code>HG</code>) of 2.41 feet. <code>HI 1</code> is a trend code: below flood stage and rising. With no time zone or observation time specified, the timestamp is noon UTC. Keep the dot in column one; spaces after <code>.A</code> are fine.</p>
+  <h2>.B: a roundup of several stations</h2>
+  <pre><code>.B CHI 20261020 Z DH08/HG/PP
+GUNI2 1.9/.20, RVRI2 /M
+.END</code></pre>
+  <p>The header defines the columns: stage (<code>HG</code>) then precipitation (<code>PP</code>). At 08:00 UTC, GUNI2 reported 1.9 feet and 0.20 inches. RVRI2 omitted its stage (the empty slot before the slash) and explicitly reported precipitation as missing (<code>M</code>). Neither means zero. End the roundup with <code>.END</code>.</p>
+  <h2>.E: readings at regular intervals</h2>
+  <pre><code>.E KIDW1 19851012 Z DH03/HG/DIH1/17.2/17.4/17.6</code></pre>
+  <p><code>DH03</code> starts the series at 03:00 UTC and <code>DIH1</code> advances it one hour per value. The stage rose from 17.2 feet at 03:00 to 17.6 feet at 05:00.</p>
+  <h2>Reported units versus display units</h2>
+  <p>SHEF defaults to English units. <code>DUS</code> declares subsequent values metric; <code>DUE</code> switches back. The parameter matters: <code>QR 2.85</code> in English units means 2.85 <em>thousand</em> cubic feet per second, not 2.85 cubic feet per second. SHEF Inspector can display original, metric, or U.S. customary units without rewriting the report.</p>
+  <p>For the complete coding rules and parameter tables, consult the <a href="https://www.weather.gov/media/mdl/SHEF_CodeManual_5July2012.pdf">NWS SHEF Code Manual (2012)</a>. SHEF Inspector is an independent tool, not an official NWS conformance checker.</p>
+  <p><a href="../">Open SHEF Inspector</a></p>
+</main></body>
+</html>
