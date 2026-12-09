@@ -3,8 +3,10 @@ import { Icon } from './Icon';
 import { DetailedStationMap } from './DetailedStationMap';
 import { withinTileRange, type Site, type StationCanvasHandle } from './stationMap';
 
-type Props = { sites: Site[]; total: number; select: (start: number, end: number) => void };
-export function StationMap({ sites, total, select }: Props) {
+import { measurement, type UnitMode } from './measurement';
+
+type Props = { mode?: UnitMode; sites: Site[]; total: number; select: (start: number, end: number) => void };
+export function StationMap({ sites, total, select, mode = 'reported' }: Props) {
   const [selected, setSelected] = useState('');
   const [failed, setFailed] = useState(false);
   const canvas = useRef<StationCanvasHandle>(null);
@@ -13,6 +15,7 @@ export function StationMap({ sites, total, select }: Props) {
   const site = sites.find(s => s.id === selected) ?? mapped[0] ?? sites[0];
   if (!site) return null;
   const reading = site.latest;
+  const { value, unit } = measurement(reading, mode);
   return <section className="panel station-map" aria-labelledby="map-title">
     <div className="ledger-head"><h2 id="map-title"><Icon name="pin"/>Station map</h2>
     </div>
@@ -32,7 +35,7 @@ export function StationMap({ sites, total, select }: Props) {
         {sites.filter(s => !withinTileRange(s)).map(s => <option key={s.id} value={s.id}>{s.id} · outside map range</option>)}
       </select></label>
       <p className="coords">{site.label}</p>
-      <div className="map-report"><div className="eyebrow">Latest reading</div><b>{reading.label} · {reading.value} {reading.unit}</b>
+      <div className="map-report"><div className="eyebrow">Latest reading</div><b>{reading.label} · {value} {unit}</b>
         <small>{reading.date} · {reading.time} {reading.zone === 'Z' ? 'UTC' : reading.zone} · {reading.code}</small>
         <button onClick={() => select(reading.start, reading.end)}><Icon name="code"/>Locate reading in source</button></div>
       <p className="map-coverage">{mapped.length} of {total} stations have encoded coordinates within the map’s latitude range.</p>

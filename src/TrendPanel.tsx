@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from './Icon';
 import type { Reading } from './analyze';
+import type { UnitMode } from './measurement';
 import { chartSeries, connected, type Series } from './series';
 
 const windowSize = 60;
@@ -55,9 +56,9 @@ function Plot({ series, select }: { series: Series; select: Select }) {
         <text x={left} y={height - 9}>{timeLabel(first)}</text>
         {last !== first && <text x={right} y={height - 9} textAnchor="end">{timeLabel(last)}</text>}
         <path className="trend-line" d={path}/>
-        {samples.map(({ reading: r, instant, value }) => {
+        {samples.map(({ reading: r, instant, value, displayValue }) => {
           if (value === null) return null;
-          const label = `${utcLabel(r.utc)} · ${r.value} ${unit}${r.qualifier !== 'Z' ? ' · Qualifier ' + r.qualifier : ''}`;
+          const label = `${utcLabel(r.utc)} · ${displayValue} ${unit}${r.qualifier !== 'Z' ? ' · Qualifier ' + r.qualifier : ''}`;
           return <g key={r.start} className="point" transform={`translate(${x(instant)} ${y(value)})`}
             role="button" tabIndex={0} aria-label={`Select ${label} in source`} onClick={() => select(r.start, r.end)}
             onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(r.start, r.end); } }}>
@@ -74,15 +75,18 @@ function Plot({ series, select }: { series: Series; select: Select }) {
   </>;
 }
 
-export function TrendPanel({ readings, select }: { readings: Reading[]; select: Select }) {
-  const series = useMemo(() => chartSeries(readings), [readings]);
-  const [selected, setSelected] = useState('');
-  const active = series.find(s => s.key === selected) ?? series[0];
+export function TrendPanel({ readings, select, mode }: { readings: Reading[]; select: Select; mode: UnitMode }) {
+  const series = useMemo(() => chartSeries(readings, mode), [readings, mode]);
+  const [selected, setSelected] = useState({ key: '', quantity: '' });
+  const active = series.find(s => s.key === selected.key) ?? series.find(s => s.quantity === selected.quantity) ?? series[0];
   if (!active) return null;
   return <section className="panel trend" aria-labelledby="trend-title">
     <div className="trend-head">
       <h2 id="trend-title"><Icon name="chart"/>Reading trends</h2>
-      <label className="series-select">Series<select value={active.key} title={active.name} onChange={e => setSelected(e.target.value)}>
+      <label className="series-select">Series<select value={active.key} title={active.name} onChange={e => {
+        const { key, quantity } = series.find(s => s.key === e.target.value)!;
+        setSelected({ key, quantity });
+      }}>
         {series.map(s => <option key={s.key} value={s.key}>{s.name}</option>)}
       </select></label>
     </div>

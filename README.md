@@ -1,4 +1,6 @@
-# SHEF observation editor
+# SHEF Inspector
+
+[Open SHEF Inspector](https://cosine-software.github.io/shef/)
 
 A browser-based editor for hydrological station reports in the Standard Hydrometeorological Exchange Format (SHEF). Edit a report, inspect decoded observations, and click a reading or diagnostic to select its source. Processing is local to the browser; download your draft before closing the tab.
 
@@ -12,6 +14,10 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. Run `npm test` for the analyzer and editor tests, or `npm run build` to produce a static site in `dist/`.
+
+## Publishing to GitHub Pages
+
+From an up-to-date `main` checkout with write access to `origin`, run `npm ci`, `npm test`, then `npm run deploy`. This builds the static app and publishes `dist/` (including `.nojekyll` and license files) to the `gh-pages` branch. In repository **Settings → Pages**, the publishing source is **Deploy from a branch → gh-pages → / (root)**. Only the built site is published there; source and tests remain on `main`.
 
 ## Editing
 
@@ -42,16 +48,24 @@ This is an editor and parser, not a SHEFOUT writer or a database poster. It uses
 
 The editor opens with an [illustrative Great Lakes field report](src/examples/great-lakes.shef) containing two complete hourly stage series, a spot temperature and a precipitation roundup. **Reading trends** plots observations by UTC instant, regardless of whether they came from `.A`, `.B` or `.E`. Use the selector at the upper right of the chart to change station or parameter. The chart keeps unlike units, variable durations and forecast runs separate. The chart panel only appears for at least two comparable finite measurements at different times; encoded categories and vectors are left in the index. Explicit missing readings and skipped slots in a `.E` series are not interpolated. Click a point (or focus it and press Enter) to select the original value in the editor. Large series and observation lists are paged; the entire report is still parsed in memory.
 
+**Observation units:** Below the editor, choose **Original** (as reported, default), **Metric (SI)**, or **U.S. customary** for the chart, station details, observation table and CSV. Metric mode uses each physical element’s metric unit from SHEF Table 1: for example, 1 ft of stage is 0.3048 m, 1 kcfs of flow is 28.316847 m³/s, and 68 °F is 20 °C. Conversions operate on decoded values, after precipitation scaling and trace handling. U.S. customary uses the SHEF English unit for each element (e.g., 1 m of stage becomes 3.2808399 ft and 20 °C becomes 68 °F). Values already in the selected system keep their precision; coded and missing values are not converted. Converted numbers are shown to at most eight significant digits. Switching back restores the original decoded precision. The editor and `.shef` download always retain the source text, including `DUS`/`DUE` controls.
+
 **Station locations:** most IDs, including `AMIT2`, are lookup keys and carry no coordinates in the message. SHEF §4.1.2 also allows IDs of the form W/X/Y/Z + seven digits, with latitude and longitude encoded in tenths of degrees. The index shows coordinates for these IDs (e.g., `X3230986` → 32.3° N, 98.6° W). The **Station map** section appears when at least one decoded station has valid coordinates. Select a numbered marker or use the station menu to inspect its latest reading and jump to the source. Drag to pan; use the on-map +/− buttons, pinch, or scroll to zoom. With keyboard focus on the map, use the arrow keys to pan, +/− to zoom, and Home to fit the stations. **Station area** and **World** restore the preset views. Ordinary IDs stay in the index but are not guessed onto the map.
 
 The station map automatically loads [OpenFreeMap](https://openfreemap.org/)'s Liberty style with [MapLibre GL JS](https://maplibre.org/). No account or API key is required. OpenFreeMap receives tile requests for the area being viewed, not report text, station IDs or readings. The map requires internet access and WebGL. If it cannot load, you can retry; station details, the editor, charts and CSV export remain available. Stations outside the tiled latitude range (about 85° north or south) retain their coordinates and readings but do not get a pin.
 
-**CSV export:** Choose **Export CSV** in Decoded observations to save `observations.csv`. The UTF-8 CSV includes every decoded row in report order, regardless of the active chart, station or table page. It includes station and coordinates (if encoded), reported date/time/zone, UTC instant, transmitted and expanded parameter codes, label, decoded value and unit, qualifier, revision flag and optional metadata. Missing values are `Missing`; null slots have no row. Formula-like retained comments are prefixed with an apostrophe for spreadsheet import. **Download .shef** still saves the report text itself.
+**CSV export:** Choose **Export CSV** in Decoded observations to save `observations.csv`, `observations-metric.csv`, or `observations-customary.csv` according to the selected units. The UTF-8 CSV includes every decoded row in report order, regardless of the active chart, station or table page. It includes station and coordinates (if encoded), reported date/time/zone, UTC instant, transmitted and expanded parameter codes, label, decoded value and unit, qualifier, revision flag and optional metadata. Missing values are `Missing`; null slots have no row. Formula-like retained comments are prefixed with an apostrophe for spreadsheet import. **Download .shef** still saves the report text itself.
 
 ## Tests and references
+
+The [Tests workflow](https://github.com/cosine-software/shef/actions/workflows/tests.yml) runs on pushes to `main` and pull requests targeting `main`, using Node 24.
 
 `npm test` runs the offline [worked-example corpus](src/test/manual/README.md), focused parser/validator boundary tests, and editor selection tests. The corpus keeps printed errata as negative cases, with separate tests for their corrected forms.
 
 [NWS SHEF Code Manual (2012)](https://www.weather.gov/media/mdl/SHEF_CodeManual_5July2012.pdf); [HEC’s shef-parser](https://shef-processing.readthedocs.io/en/latest/).
 
-See [LICENSE](./LICENSE) for the license terms and original attribution.
+## License
+
+SHEF Inspector’s original code is available under the [PolyForm Noncommercial License 1.0.0](./LICENSE) (`PolyForm-Noncommercial-1.0.0`). Uses outside the license’s permitted purposes require separate permission from the applicable rights holders.
+
+Third-party code and data retain their own terms.

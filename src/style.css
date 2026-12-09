@@ -67,3 +67,6 @@ footer { margin: 1rem 0; font-size: .83rem; color: var(--muted); } a { color: #0
 .detailed-map { width: 100%; aspect-ratio: 668 / 348; min-height: 12rem; background: #e5ede9; border: 1px solid #accbc7; border-radius: .55rem; overflow: hidden; }
 .detailed-map-pin { display: grid; place-items: center; width: 1.55rem; height: 1.55rem; padding: 0; border-radius: 50%; background: #245954; color: white; border: 2px solid white; box-shadow: 0 1px 4px #18373766; font: 700 .75rem ui-monospace, monospace; }
 .detailed-map-pin[aria-pressed=true], .detailed-map-pin:hover:not(:disabled), .detailed-map-pin:focus-visible { background: #ffcf69; color: #173e39; border-color: #244e49; }
+
+.unit-options { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding-block: .75rem; color: var(--muted); font-size: .84rem; }
+.unit-options label { display: inline-flex; align-items: center; gap: .5rem; margin-inline-start: auto; font-weight: 650; color: #183737; }

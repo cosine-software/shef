@@ -1,16 +1,18 @@
 {
-  "name": "shef-editor",
+  "name": "shef-inspector",
   "version": "0.1.0",
   "private": true,
-  "description": "Browser-based SHEF observation editor and syntax checker",
+  "description": "Inspect, edit, and validate SHEF station reports in the browser",
   "type": "module",
-  "license": "Apache-2.0 WITH Commons-Clause",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "predeploy": "npm run build && node -e \"require('node:fs').copyFileSync('LICENSE', 'dist/LICENSE')\"",
+    "deploy": "gh-pages --dist dist --nojekyll"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
@@ -30,6 +32,7 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.4",
+    "gh-pages": "^6.3.0",
     "jsdom": "^28.0.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",

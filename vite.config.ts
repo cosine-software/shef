@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: { rollupOptions: { output: { manualChunks(id) {
+  build: { license: { fileName: 'THIRD-PARTY-LICENSES.md' }, rollupOptions: { output: { manualChunks(id) {
     if (/node_modules\/(@codemirror|@lezer)\//.test(id)) return 'code-editor';
   } } } },
   test: {

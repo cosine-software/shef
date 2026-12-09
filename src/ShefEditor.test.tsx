@@ -200,3 +200,34 @@ it('exports the whole observation table from any page and disables export when n
     expect(button).toBeDisabled();
   } finally { save.mockRestore(); }
 });
+
+it('switches table, chart, map and CSV units together while leaving the source alone', async () => {
+  const save = vi.spyOn(await import('./downloadText'), 'downloadText').mockImplementation(() => {});
+  try {
+    render(<ShefEditor />);
+    const view = editor();
+    const src = '.E X4170835 20260715 Z DH12/TA/DIH1/32.0/DUS/20.00E';
+    edit(view, src);
+    const mode = screen.getByRole('combobox', { name: 'Observation units' });
+    expect(mode).toHaveValue('reported');
+    fireEvent.change(mode, { target: { value: 'metric' } });
+    expect(screen.getByRole('button', { name: /Air temperature \(TA\) · 0 °C/ })).toBeVisible();
+    expect(within(screen.getByRole('region', { name: 'Station map' })).getByText('Air temperature · 20.00 °C')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: /Select .* · 20\.00 °C · Qualifier E in source/ }));
+    expect(selection(view)).toBe('20.00E');
+    fireEvent.click(screen.getByRole('button', { name: 'Export CSV' }));
+    expect(save).toHaveBeenLastCalledWith('observations-metric.csv', expect.stringContaining(',20.00,°C,E,'), 'text/csv');
+    fireEvent.change(mode, { target: { value: 'customary' } });
+    expect(screen.getByRole('button', { name: /Air temperature \(TA\) · 68 °F/ })).toBeVisible();
+    expect(within(screen.getByRole('region', { name: 'Station map' })).getByText('Air temperature · 68 °F')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: /Select .* · 68 °F · Qualifier E in source/ }));
+    expect(selection(view)).toBe('20.00E');
+    fireEvent.click(screen.getByRole('button', { name: 'Export CSV' }));
+    expect(save).toHaveBeenLastCalledWith('observations-customary.csv', expect.stringContaining(',68,°F,E,'), 'text/csv');
+    fireEvent.click(screen.getByRole('button', { name: 'Download .shef' }));
+    expect(save).toHaveBeenLastCalledWith('observations.shef', src, 'text/plain');
+    fireEvent.change(mode, { target: { value: 'reported' } });
+    expect(screen.getByRole('button', { name: /Air temperature \(TA\) · 32.0 °F/ })).toBeVisible();
+    expect(view.state.doc.toString()).toBe(src);
+  } finally { save.mockRestore(); }
+});
