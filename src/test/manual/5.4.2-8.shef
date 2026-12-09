@@ -1,0 +1,13 @@
+.B DSM 830111 DH06/TX/DH12/TAIRZP/PP/SD/XW
+:...IOWA  ...
+:                                                   6AM
+:                     HI   LO   PCPN  SNOW DEPTH  WEATHER
+DSM  : DESMOINES    : 38 / 21 / .05 /           / 22 : SNOW
+3OI  : LAMONI       : 36 / 25 / .02 /           / 22 : SNOW
+3SE  : SPENCER      : 33 / 12 /     /     1     / 03 : CLOUDY
+ALO  : WATERLOO     : 38 / 19 / .03 /           / 03 : CLOUDY
+BRL  : BURLINGTON   : 38 / 25 / .02 /           / 00 : CLEAR
+CID  : CEDAR RAPIDS : 36 / 20 /  T  /           / 01 : PTLY CLDY
+DBQ  : DUBUQUE      : 36 / 20 / .05 /           / 00 : CLEAR
+MCW  : MASON CITY   : 34 / 12 / .07 /     3     / 22 : SNOW
+.END

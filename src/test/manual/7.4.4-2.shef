@@ -1,0 +1,15 @@
+:  JAN RESERVOIR DATA 900 AM CST THU MAR 28 1985
+.B JAN 0328 C DH06/HP/HW/PP/QT
+: STN ID   POOL      TAILW    PCPN   DISCH K CFS
+JSNM6     295.71  /  259.51 / 0.50  /  4.300    : BARNETT
+DNNM6     410.1   /  330.3  /  .31  /           : BAY SPRINGS L&D
+ABEM6     190.1   /  163.6  /  .17  /           : ABERDEEN L&D
+CBUM6     163.5   /  137.1  /  .39  /           : COLUMBUS L&D
+ARKM6     210.1   /         /  .07  /   .650    : ARKABUTLA
+SRDM6     242.8   /         /  .10  /   .250    : SARDIS
+ENDM6     235.1   /         /  .37  /   .100    : ENID
+GRNM6     197.6   /         /  .70  /   .100    : GRENADA
+BMDA4             /         / 0.00  /  6.393    : BLAKELY, AR
+DGDA4             /         /  .10  /  2.634    : DEGRAY, AR
+NARA4             /         / 0.00  /  1.244    : NARROWS, AR
+.END

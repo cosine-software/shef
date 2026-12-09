@@ -1,42 +1,98 @@
-import { useMemo, useRef, useState } from 'react';
-import { analyzeShef } from './analyze';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Icon } from './Icon';
+import { observationsCsv } from './observationsCsv';
+import { downloadText } from './downloadText';
+import { analyzeShef, type Reading } from './analyze';
+import { ReportEditor, type ReportEditorHandle } from './editor/ReportEditor';
+import { TrendPanel } from './TrendPanel';
+import { stationCoordinates } from './location';
+import { stationCoverage } from './stationMap';
+import { StationMap } from './StationMap';
+import starterReport from './examples/great-lakes.shef?raw';
 
-const example = '.A TEST1 20260715 Z DH1200/HG 3.42/TA 72';
-const exercise = '.A TEST2 20260715 Z DH1260/HG 2.80';
+const pageSize = 12;
+
+function Observations({ readings, select }: { readings: Reading[]; select: (start: number, end: number) => void }) {
+  const [page, setPage] = useState(0);
+  const begin = Math.max(0, Math.min(page, Math.ceil(readings.length / pageSize) - 1)) * pageSize;
+  return <section className="panel ledger" aria-labelledby="readings-title">
+    <div className="ledger-head"><h2 id="readings-title"><Icon name="list"/>Decoded observations</h2>
+      <div className="file-actions">
+        {!!readings.length && <div className="pager"><span>{begin + 1}–{Math.min(begin + pageSize, readings.length)} of {readings.length}</span>
+          {readings.length > pageSize && <><button aria-label="Previous observations" disabled={!begin} onClick={() => setPage(begin / pageSize - 1)}><Icon name="previous"/></button>
+            <button aria-label="Next observations" disabled={begin + pageSize >= readings.length} onClick={() => setPage(begin / pageSize + 1)}><Icon name="next"/></button></>}</div>}
+        <button type="button" disabled={!readings.length} title="Export all decoded observations, across all pages"
+          onClick={() => downloadText('observations.csv', '\uFEFF' + observationsCsv(readings), 'text/csv')}><Icon name="download"/>Export CSV</button>
+      </div>
+    </div>
+    {readings.length ? <><div className="row-head" aria-hidden="true"><span>Station</span><span>Reported time</span><span>Parameter</span><span>Reading</span></div>
+      <div className="rows">{readings.slice(begin, begin + pageSize).map(r => {
+        const coordinates = stationCoordinates(r.station);
+        const details = [r.revised && 'Revised', r.qualifier !== 'Z' && `Qualifier ${r.qualifier}`, r.comment].filter(Boolean).join(' · ');
+        const zone = r.zone === 'Z' ? 'UTC' : r.zone;
+        const label = [r.station, coordinates, `${r.date} ${r.time} ${zone}`, `${r.label} (${r.code})`, `${r.value} ${r.unit}`.trim(), details].filter(Boolean).join(' · ');
+        return <button className="reading" key={r.start} aria-label={label} onClick={() => select(r.start, r.end)}>
+          <span className="station">{r.station}{coordinates && <small>{coordinates}</small>}</span>
+          <span className="when">{r.date} <b>{r.time} {zone}</b></span>
+          <span>{r.label} <code>{r.code}</code>{details && <small>{details}</small>}</span>
+          <strong className={r.value === 'Missing' ? 'missing' : ''}>{r.value} <small>{r.unit}</small></strong>
+        </button>;
+      })}</div></> : <p className="empty">Decoded readings will appear here once a message passes the checks.</p>}
+  </section>;
+}
 
 export function ShefEditor() {
-  const [source, setSource] = useState(example);
-  const input = useRef<HTMLTextAreaElement>(null);
+  const [source, setSource] = useState(starterReport);
+  const input = useRef<ReportEditorHandle>(null);
+  const filePicker = useRef<HTMLInputElement>(null), pendingRead = useRef<FileReader>(null);
+  const [fileError, setFileError] = useState('');
+  useEffect(() => () => pendingRead.current?.abort(), []);
   const { readings, findings } = useMemo(() => analyzeShef(source), [source]);
+  const coverage = useMemo(() => stationCoverage(readings), [readings]);
   function select(start: number, end: number) {
-    const box = input.current;
-    if (box) { box.focus(); box.setSelectionRange(start, end); }
+    input.current?.select(start, end);
   }
-  function download() {
-    const url = URL.createObjectURL(new Blob([source], { type: 'text/plain;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url; a.download = 'observations.shef'; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  function loadFile(file: File) {
+    pendingRead.current?.abort();
+    const reader = new FileReader();
+    pendingRead.current = reader;
+    setFileError('');
+    reader.onload = () => {
+      if (pendingRead.current === reader && typeof reader.result === 'string') input.current?.replaceDocument(reader.result);
+    };
+    reader.onerror = () => setFileError(`Could not read ${file.name}. Your report was not changed.`);
+    reader.onloadend = () => { if (pendingRead.current === reader) pendingRead.current = null; };
+    reader.readAsText(file);
   }
   return <main className="workspace">
-    <header><div className="kicker">Hydrology tools</div><h1>SHEF observation editor</h1>
-      <p>Edit a station report and see what each measurement means. Text stays in this tab.</p></header>
-    <div className="panels"><section>
-      <h2><label htmlFor="source">Report text</label></h2>
-      <textarea ref={input} id="source" value={source} spellCheck={false} autoCapitalize="off" autoCorrect="off" onChange={e => setSource(e.target.value)} />
-      <div className="actions"><button type="button" onClick={() => setSource(s => s + (s && !s.endsWith('\n') ? '\n' : '') + exercise)}>Append error example</button>
-        <button type="button" onClick={download} disabled={!source}>Download .shef</button></div>
-      <h2>Syntax checks</h2>
-      <p role="status">{!source.trim() ? 'Enter a report to begin.' : findings.length ? `${findings.length} field or line notice${findings.length === 1 ? '' : 's'}. Select one to jump to the source.` : 'No issues in the supported profile.'}</p>
-      {!!findings.length && <ul>{findings.map((f, i) => <li key={i}><button className="notice" onClick={() => select(f.start, f.end)}>
-        <strong>{f.kind === 'error' ? 'Error' : 'Not checked'} · {f.line}:{f.column}</strong> {f.message}</button></li>)}</ul>}
-    </section><section>
-      <h2>Decoded observations</h2><p>Only fully understood lines appear here. Select a measurement to locate its source.</p>
-      {readings.length ? <div className="cards">{readings.map(r => <button className="reading" key={r.start} onClick={() => select(r.start, r.end)}>
-        <span>{r.station} · {r.date} · {r.time} UTC</span>
-        <b>{r.label} <small>({r.code})</small></b><strong>{r.value} {r.unit}</strong>
-      </button>)}</div> : <p className="empty">No observations to preview.</p>}
-    </section></div>
-    <footer><strong>Prototype scope:</strong> standalone <code>.A</code> lines, eight-digit dates, explicit <code>Z</code> (UTC), river stage (<code>HG</code>) and air temperature (<code>TA</code>). Supports <code>DH</code> times, <code>DUS</code>/<code>DUE</code> units, and missing readings. Not a full conformance check. Drafts are not saved automatically. <a href="https://www.weather.gov/media/mdl/SHEF_CodeManual_5July2012.pdf">NWS SHEF Code Manual</a></footer>
+    <header className="masthead"><div className="identity">
+      <div className="kicker"><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true"><path d="M1 11h7l5-8 6 11 5-7h7"/></svg> Hydrology tools</div>
+      <h1>SHEF observation editor</h1><p>Inspect station reports, trace readings through time, and jump back to the source.</p>
+    </div><dl className="summary">{[[coverage.total,'Stations'],[readings.length,'Readings'],[findings.length,'Notices']].map(([n,label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}</dl></header>
+    <section className="panel input-panel" aria-label="Report editor">
+      <div className="ledger-head"><h2 id="source-title"><Icon name="code"/>Report text</h2>
+        <div className="file-actions"><input ref={filePicker} type="file" accept=".shef" hidden aria-label="SHEF file" onChange={e => {
+          const file = e.currentTarget.files?.[0];
+          e.currentTarget.value = ''; // Allow the same file to be opened again after editing.
+          if (file) loadFile(file);
+        }}/>
+          <button type="button" onClick={() => filePicker.current?.click()}><Icon name="folder"/>Load .shef file</button>
+          <button type="button" onClick={() => downloadText('observations.shef', source, 'text/plain')} disabled={!source}><Icon name="download"/>Download .shef</button></div></div>
+      <p className="file-hint">Open a .shef file or paste its contents directly into the editor below. Files stay in this tab.</p>
+      {fileError && <p role="alert">{fileError}</p>}
+      <ReportEditor ref={input} initialDoc={starterReport} onChange={setSource} findings={findings}/>
+      {findings.length > 0 && <section className="syntax-checks" aria-labelledby="checks-title">
+        <h3 id="checks-title"><Icon name="warning"/>Syntax checks</h3>
+        <p role="status">{findings.length} {findings.length === 1 ? 'notice' : 'notices'}. Select one to jump to the source.</p>
+        <ul className="findings">{findings.map((f, i) => <li key={i}><button className="notice" onClick={() => select(f.start, f.end)}>
+          <strong>{f.kind === 'scope' ? 'Not checked' : f.kind === 'warning' ? 'Warning' : 'Error'} · {f.line}:{f.column}</strong> {f.message}</button></li>)}</ul>
+      </section>}
+      <div className="editor-foot"><span>Ctrl/⌘ F to find · Ctrl/⌘ Z to undo</span>
+        <span className="token-key"><b className="shef-header">Header</b><b className="shef-station">Station</b><b className="shef-control">Control</b><b className="shef-parameter">Parameter</b><b className="shef-value">Value</b><b className="shef-comment">Comment</b></span></div>
+    </section>
+    <TrendPanel readings={readings} select={select}/>
+    {coverage.sites.length > 0 && <StationMap sites={coverage.sites} total={coverage.total} select={select}/>}
+    <Observations readings={readings} select={select}/>
+    <footer><b>Local processing</b> · Text stays in this tab. Download your draft before closing it. Times in the index use the reported zone; charts use UTC. Short dates depend on the decoding date. This preview is not a full conformance check. <a href="https://www.weather.gov/media/mdl/SHEF_CodeManual_5July2012.pdf">NWS SHEF Code Manual</a></footer>
   </main>;
 }

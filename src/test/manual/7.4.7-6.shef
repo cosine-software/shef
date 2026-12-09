@@ -1,0 +1,11 @@
+.B CSG 0401 E DH08/TX/TN/TA/PP/TSIRZX/TSIRZN/ER
+:
+:                              A I R                 4 IN SOIL
+: Location          ID     MAX  MIN  CUR   PCPN    MAX  MIN  EVAP
+: ALBANY        :  ABYG1   77 / 43 / 45 /  0.03  / 62 / 55 / 1.08
+: BAINBRIDGE    :  BGEG1   74 / 41 / 44 /  0.25  / 65 / 55 / 1.09
+: BLAKELY       :  BLKG1   78 / 40/  45 /  0.17  / 66 / 56 / 1.09
+: PLAINS        :  PLNG1   76 / 44/  44 /  0.02  / 61 / 57 / 1.07
+: TIFTON        :  TFTG1   79 / 50/  50 /  0.34  / 65 / 57 / 1.04
+: PITTSVIEW, AL :  PTTA1   75 / 42/  43 /  0.30  / 65 / 55 / 1.06
+.END

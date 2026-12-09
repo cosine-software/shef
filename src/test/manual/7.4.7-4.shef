@@ -1,0 +1,8 @@
+.B MEM 0415 C DH06/DRH-18/PPQ/DRH-12/PPK/DRH-06/PPL/DRH-00/PP
+:ID    NOON   6PM   MIDN  6AM          NOON   6PM   MIDN  6AM
+GCLV2       /     /     / .04,  MASN7       /     /     / .07
+PLMN7       /     /     / .28,  BAKN7       /     /     / .06
+SPEN7  .00  / .00 / .20 / .26,  YNCN7  .00  /  00 / .06 / .16
+CLPN7       /     /     /1.22,  BTDN7  .00  / .00 / .04 / .14
+AVL    .15  / .17 / .23 / .26,  HVLN7       /     /     / .14
+.END

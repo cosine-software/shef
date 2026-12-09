@@ -1,0 +1,17 @@
+.B TOP 0307 C DH06/HG/HI
+:Location ID      STAGE  TREND   FS  LOCATION NAME   TREND CODES
+:KANSAS RIVER                                          0=STEADY
+TPAK1             3.21  /  2   : 21   TOPEKA           1=RISING
+FRI               7.69  /  2   : 21   FORT RILEY       2=FALLING
+LCPK1             4.75  /  2   : 17   LECOMPTON        3=UNKNOWN
+DSOK1             7.77  /  2   : 24   DE SOTO
+WMGK1             6.47  /  1   : 19   WAMEGO
+KCKK1            10.40  /  2   : 23   23RD ST BRIDGE AT MKC
+:
+:STRANGER CREEK
+TNGK1             5.51  /  1   : 22   TONGANOXIE
+:MARAIS DES CYGNES RIVER
+TPOK1            23.70  /  2   : 25   STATE LINE
+:POTTAWATOMIE CREEK
+GARK1              M    /  M   : 26   GARNET 4N
+.END

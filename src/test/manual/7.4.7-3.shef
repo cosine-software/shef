@@ -1,0 +1,17 @@
+.B ELP 0328 M DH07/TX/TN/TA/PP
+:
+: PANTHER JUNCTION  :  PAJT2  87   /   60   /   70   /   .00
+: CHISOS BASIN      :  BBPT2  77   /   58   /   61   /   .00
+: BOQUILLAS         :  BOQT2  96   /   60   /   73   /   .00
+: CASTOLON          :  CSTT2  95   /   75   /   75   /   .00
+: PERSIMMON GAP     :  PNGT2  92   /   58   /   68   /   .00
+.END
+.B ELP 0328 M DH07/HG/DUS/HG/HI
+:
+: RIVER STAGES        FEET      METERS         TENDENCY
+:
+: PRESIDIO   : PRST2   4.9   /   1.49     /  : STEADY : 0
+: CASTOLON   : CSTT2   2.2   /    .66     /  : STEADY : 0
+: BOQUILLAS  : BOQT2   2.9   /    .88     /  : STEADY : 0
+: DRYDEN     : DYNT2   3.7   /   1.73     /  : STEADY : 0
+.END
