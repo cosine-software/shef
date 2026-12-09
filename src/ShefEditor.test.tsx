@@ -7,7 +7,7 @@ import { ShefEditor } from './ShefEditor';
 import * as mapRenderer from './test/maplibre';
 
 function editor() {
-  return EditorView.findFromDOM(screen.getByRole('textbox', { name: 'Report text' }))!;
+  return EditorView.findFromDOM(screen.getByRole('textbox', { name: 'SHEF report text' }))!;
 }
 function edit(view: EditorView, value: string) {
   act(() => view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } }));

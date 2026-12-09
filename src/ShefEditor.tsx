@@ -77,7 +77,7 @@ export function ShefEditor() {
       <h1>SHEF Inspector</h1><p>Decode and edit hydrological station reports in the Standard Hydrometeorological Exchange Format (SHEF). Trace each reading back to its source.</p>
     </div><dl className="summary">{[[coverage.total,'Stations'],[readings.length,'Readings'],[findings.length,'Notices']].map(([n,label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}</dl></header>
     <section className="panel input-panel" aria-label="Report editor">
-      <div className="ledger-head"><h2 id="source-title"><Icon name="code"/>Report text</h2>
+      <div className="ledger-head"><h2 id="source-title"><Icon name="fileText"/>SHEF report text</h2>
         <div className="file-actions"><input ref={filePicker} type="file" accept=".shef" hidden aria-label="SHEF file" onChange={e => {
           const file = e.currentTarget.files?.[0];
           e.currentTarget.value = ''; // Allow the same file to be opened again after editing.
